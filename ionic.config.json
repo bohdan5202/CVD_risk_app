@@ -1,0 +1,7 @@
+{
+  "name": "CVD_risk",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
