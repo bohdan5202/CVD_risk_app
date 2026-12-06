@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/report"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Newer biomarkers</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @let b = lipid.biomarkers();
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Triglycerides / HDL ratio</ion-card-subtitle>
+      <ion-card-title>
+        {{ b.ratio | number: '1.2-2' }}
+        <ion-badge [color]="color(b.ratioRating)">{{ b.ratioRating }}</ion-badge>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      &lt; 1 very good · 1–2 good · &gt; 2 poor
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Remnant cholesterol (TC − LDL − HDL)</ion-card-subtitle>
+      <ion-card-title>
+        {{ b.remnant | number: '1.0-1' }} mg/dL
+        <ion-badge [color]="color(b.remnantRating)">{{ b.remnantRating }}</ion-badge>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      &lt; 18 very good · 18–25 good · &gt; 25 poor
+    </ion-card-content>
+  </ion-card>
+
+  <p><small>Calculated from mg/dL values.</small></p>
+</ion-content>
