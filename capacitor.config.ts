@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'CVD_risk',
+  appId: 'com.bkramar.cvdrisk',
+  appName: 'CVD risk',
   webDir: 'www'
 };
 
