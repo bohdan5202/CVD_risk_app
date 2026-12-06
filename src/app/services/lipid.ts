@@ -53,4 +53,6 @@ export class Lipid {
       remnantRating: remnant > 25 ? 'poor' : remnant >= 18 ? 'good' : 'very good',
     };
   });
+
+  valid = computed(() => Object.values(this.values()).every(v => v > 0));
 }

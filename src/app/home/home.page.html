@@ -1,21 +1,46 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>Lipid profile</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label>Sex</ion-label>
+    </ion-item>
+    <ion-segment [value]="lipid.sex()" (ionChange)="lipid.sex.set($any($event).detail.value)">
+      <ion-segment-button value="male"><ion-label>Male</ion-label></ion-segment-button>
+      <ion-segment-button value="female"><ion-label>Female</ion-label></ion-segment-button>
+    </ion-segment>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+    <ion-item>
+      <ion-label>Units</ion-label>
+    </ion-item>
+    <ion-segment [value]="lipid.unit()" (ionChange)="lipid.unit.set($any($event).detail.value)">
+      <ion-segment-button value="mgdl"><ion-label>mg/dL</ion-label></ion-segment-button>
+      <ion-segment-button value="mmol"><ion-label>mmol/L</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @for (f of fields; track f.key) {
+      <ion-item>
+        <ion-input
+          type="number"
+          inputmode="decimal"
+          [label]="f.label + ' (' + unitLabel + ')'"
+          labelPlacement="stacked"
+          [value]="lipid.displayValue(f.key)"
+          (ionInput)="onInput(f.key, $event)">
+        </ion-input>
+      </ion-item>
+    }
+  </ion-list>
+
+  @if (!lipid.valid()) {
+    <ion-note color="danger">Enter positive numbers in all fields.</ion-note>
+  }
+
+  <ion-button expand="block" routerLink="/report" [disabled]="!lipid.valid()">
+    Show report
+  </ion-button>
 </ion-content>
