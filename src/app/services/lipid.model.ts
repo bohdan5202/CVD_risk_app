@@ -9,7 +9,6 @@ export interface LipidValues {
   tg: number
 }
 
-// values stored in mg/dL
 export interface LipidResult {
   name: string
   value: number

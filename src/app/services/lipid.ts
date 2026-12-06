@@ -23,22 +23,36 @@ export class Lipid {
   }
 
 
-  displayValue(key: keyof LipidValues): number {
-      const mgdl = this.values()[key];
-      return this.unit() === 'mmol' ? +(mgdl / this.factor[key]).toFixed(2) : mgdl;
-    }
+  unitLabel = computed(() => (this.unit() === 'mmol' ? 'mmol/L' : 'mg/dL'));
 
-    results = computed<LipidResult[]>(() => {
+  // mg/dL → the unit the user picked (for display only)
+  private toUnit(key: keyof LipidValues, mgdl: number): number {
+    return this.unit() === 'mmol' ? +(mgdl / this.factor[key]).toFixed(2) : mgdl;
+  }
+
+  displayValue(key: keyof LipidValues): number {
+    return this.toUnit(key, this.values()[key]);
+  }
+
+  results = computed<LipidResult[]>(() => {
     const v = this.values();
     const hdlMin = this.sex() === 'female' ? 45 : 40;
+
+    const row = (name: string, key: keyof LipidValues, sign: '<' | '>', limit: number): LipidResult => ({
+      name,
+      value: this.toUnit(key, v[key]),
+      unit: this.unit(),
+      range: `${sign} ${this.toUnit(key, limit)}`,
+      ok: sign === '<' ? v[key] < limit : v[key] > limit,
+    });
+
     return [
-      { name: 'Total cholesterol', value: v.total, unit: 'mgdl', range: '< 190', ok: v.total < 190 },
-      { name: 'LDL',               value: v.ldl,   unit: 'mgdl', range: '< 115', ok: v.ldl < 115 },
-      { name: 'HDL',               value: v.hdl,   unit: 'mgdl', range: `> ${hdlMin}`, ok: v.hdl > hdlMin },
-      { name: 'Triglycerides',     value: v.tg,    unit: 'mgdl', range: '< 150', ok: v.tg < 150 },
+      row('Total cholesterol', 'total', '<', 190),
+      row('LDL',               'ldl',   '<', 115),
+      row('HDL',               'hdl',   '>', hdlMin),
+      row('Triglycerides',     'tg',    '<', 150),
     ];
   });
-
 
   outOfRange = computed(() => this.results().filter(r => !r.ok).length);
 

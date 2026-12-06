@@ -12,7 +12,7 @@
   </ion-button>
 <ion-content class="ion-padding">
   <p>
-    Sex: <strong>{{ lipid.sex() }}</strong> · all values in <strong>mg/dL</strong>
+    Sex: <strong>{{ lipid.sex() }}</strong> · all values in <strong>{{ lipid.unitLabel() }}</strong>
   </p>
 
   @if (lipid.outOfRange() === 0) {
@@ -26,8 +26,8 @@
       <ion-item>
         <ion-label>
           <h2>{{ r.name }}</h2>
-          <p>Your value: {{ r.value | number: '1.0-1' }} mg/dL</p>
-          <p>Reference: {{ r.range }} mg/dL</p>
+          <p>Your value: {{ r.value | number: '1.0-2' }} {{ lipid.unitLabel() }}</p>
+          <p>Reference: {{ r.range }} {{ lipid.unitLabel() }}</p>
         </ion-label>
         <ion-badge slot="end" [color]="r.ok ? 'success' : 'danger'">
           {{ r.ok ? 'In range' : 'Out of range' }}
