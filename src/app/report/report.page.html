@@ -7,9 +7,6 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-button expand="block" routerLink="/biomarkers">
-    Newer biomarkers
-  </ion-button>
 <ion-content class="ion-padding">
   <p>
     Sex: <strong>{{ lipid.sex() }}</strong> · all values in <strong>{{ lipid.unitLabel() }}</strong>
@@ -35,4 +32,8 @@
       </ion-item>
     }
   </ion-list>
+
+  <ion-button expand="block" routerLink="/biomarkers">
+    Newer biomarkers
+  </ion-button>
 </ion-content>

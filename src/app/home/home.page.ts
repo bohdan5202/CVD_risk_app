@@ -27,10 +27,6 @@ export class HomePage {
     { key: 'tg',    label: 'Triglycerides' },
   ];
 
-  get unitLabel() {
-    return this.lipid.unit() === 'mmol' ? 'mmol/L' : 'mg/dL';
-  }
-
   onInput(key: keyof LipidValues, event: CustomEvent) {
     this.lipid.setValue(key, Number(event.detail.value));
   }

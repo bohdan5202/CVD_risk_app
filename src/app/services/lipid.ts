@@ -26,12 +26,13 @@ export class Lipid {
   unitLabel = computed(() => (this.unit() === 'mmol' ? 'mmol/L' : 'mg/dL'));
 
   // mg/dL → the unit the user picked (for display only)
-  private toUnit(key: keyof LipidValues, mgdl: number): number {
-    return this.unit() === 'mmol' ? +(mgdl / this.factor[key]).toFixed(2) : mgdl;
+  private toUnit(key: keyof LipidValues, mgdl: number, digits = 2): number {
+    return this.unit() === 'mmol' ? +(mgdl / this.factor[key]).toFixed(digits) : mgdl;
   }
 
+  // For the input field: 3 decimals, so typing e.g. 5.125 is not rewritten to 5.13
   displayValue(key: keyof LipidValues): number {
-    return this.toUnit(key, this.values()[key]);
+    return this.toUnit(key, this.values()[key], 3);
   }
 
   results = computed<LipidResult[]>(() => {

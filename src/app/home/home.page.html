@@ -27,7 +27,7 @@
         <ion-input
           type="number"
           inputmode="decimal"
-          [label]="f.label + ' (' + unitLabel + ')'"
+          [label]="f.label + ' (' + lipid.unitLabel() + ')'"
           labelPlacement="stacked"
           [value]="lipid.displayValue(f.key)"
           (ionInput)="onInput(f.key, $event)">
